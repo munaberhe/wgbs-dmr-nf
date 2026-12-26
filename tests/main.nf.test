@@ -1,0 +1,39 @@
+nextflow_pipeline {
+
+    name "Full pipeline on simulated data"
+    script "main.nf"
+    profile "test"
+
+    test("finds the planted regions and nothing else") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            // The simulator lowers methylation at 20,001-23,000 for VPA and 40,001-42,000 for ASO
+            def expected = [
+                ASO_alone : ["GENE_ASO", 40001, 42000],
+                ASO_in_VPA: ["GENE_ASO", 40001, 42000],
+                VPA_alone : ["GENE_VPA", 20001, 23000],
+                VPA_in_ASO: ["GENE_VPA", 20001, 23000]
+            ]
+            assert workflow.success
+
+            expected.each { contrast, truth ->
+                def lines = path("$outputDir/annotated/${contrast}.annotated.tsv").readLines()
+                def names = lines[0].split("\t").toList()
+                assert lines.size() == 2 : "${contrast}: expected exactly one DMR"
+                def row = [names, lines[1].split("\t").toList()].transpose().collectEntries()
+                assert row.gene == truth[0]
+                assert row.direction == "hypo"
+                // Allow the edges to move by one 100 bp bin
+                assert Math.abs(row.start.toInteger() - truth[1]) <= 100
+                assert Math.abs(row.end.toInteger() - truth[2]) <= 100
+            }
+            assert path("$outputDir/multiqc/multiqc_report.html").exists()
+        }
+    }
+}

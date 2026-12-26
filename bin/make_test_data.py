@@ -16,7 +16,7 @@ GENOME_SIZE = 60_000
 READ_LENGTH = 100
 VPA_REGION = (20_000, 23_000)
 ASO_REGION = (40_000, 42_000)
-CONDITIONS = [ "Scramble_CTRL", "Scramble_VPS", "ASO_CTRL", "ASO_VPA"] 
+CONDITIONS = [ "Scramble_CTRL", "Scramble_VPA", "ASO_CTRL", "ASO_VPA"] 
 COMPLEMENT = str.maketrans("ACGT", "TGCA")
 
 

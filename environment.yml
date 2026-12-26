@@ -1,0 +1,14 @@
+name: wgbs-dmr-nf
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bioconda::bismark=0.24.2
+  - bioconda::bowtie2=2.5.5
+  - bioconda::samtools=1.25
+  - bioconda::fastqc=0.13.0
+  - bioconda::trim-galore=2.7.0
+  - bioconda::multiqc=1.35
+  - bioconda::bioconductor-dmrcaller=1.42.0
+  - conda-forge::r-optparse=1.9.1
+  - conda-forge::procps-ng # gives Nextflow the ps command it uses to measure tasks

@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          create-args: >-
+            conda-forge::openjdk=17
+            bioconda::nextflow
+            bioconda::nf-test
+          cache-environment: true
+      - name: Test the Python scripts
+        shell: bash -el {0}
+        run: python3 -m unittest discover tests
+      - name: Create the simulated data
+        shell: bash -el {0}
+        run: python3 bin/make_test_data.py
+      - name: Run the whole pipeline
+        shell: bash -el {0}
+        run: nf-test test tests/main.nf.test

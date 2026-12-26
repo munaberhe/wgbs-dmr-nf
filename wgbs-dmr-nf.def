@@ -1,0 +1,18 @@
+Bootstrap: docker
+From: mambaorg/micromamba:2.3.0
+
+%files
+    environment.yml /opt/environment.yml
+
+%post
+    export MAMBA_ROOT_PREFIX=/opt/conda
+    micromamba create --yes --name wgbs --file /opt/environment.yml
+    micromamba clean --all --yes
+
+%environment
+    export PATH="/opt/conda/envs/wgbs/bin:$PATH"
+
+%test
+    export PATH="/opt/conda/envs/wgbs/bin:$PATH"
+    bismark --version
+    Rscript -e 'library(DMRcaller)'
