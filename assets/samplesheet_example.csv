@@ -1,0 +1,11 @@
+Scramble_CTRL_2,Scramble_CTRL,2,reads/Scramble_CTRL_2_R1.fq.gz,reads/Scramble_CTRL_2_
+Scramble_CTRL_3,Scramble_CTRL,3,reads/Scramble_CTRL_3_R1.fq.gz,reads/Scramble_CTRL_3_
+Scramble_VPA_1,Scramble_VPA,1,reads/Scramble_VPA_1_R1.fq.gz,reads/Scramble_VPA_1_R2.f
+Scramble_VPA_2,Scramble_VPA,2,reads/Scramble_VPA_2_R1.fq.gz,reads/Scramble_VPA_2_R2.f
+Scramble_VPA_3,Scramble_VPA,3,reads/Scramble_VPA_3_R1.fq.gz,reads/Scramble_VPA_3_R2.f
+ASO_CTRL_1,ASO_CTRL,1,reads/ASO_CTRL_1_R1.fq.gz,reads/ASO_CTRL_1_R2.fq.gz
+ASO_CTRL_2,ASO_CTRL,2,reads/ASO_CTRL_2_R1.fq.gz,reads/ASO_CTRL_2_R2.fq.gz
+ASO_CTRL_3,ASO_CTRL,3,reads/ASO_CTRL_3_R1.fq.gz,reads/ASO_CTRL_3_R2.fq.gz
+ASO_VPA_1,ASO_VPA,1,reads/ASO_VPA_1_R1.fq.gz,reads/ASO_VPA_1_R2.fq.gz
+ASO_VPA_2,ASO_VPA,2,reads/ASO_VPA_2_R1.fq.gz,reads/ASO_VPA_2_R2.fq.gz
+ASO_VPA_3,ASO_VPA,3,reads/ASO_VPA_3_R1.fq.gz,reads/ASO_VPA_3_R2.fq.gz

@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.nextflow*
+work/
+results/
+tests/data/
+.nf-test*
+reads/
+*.sif
