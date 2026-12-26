@@ -1,49 +1,62 @@
 # wgbs-dmr-nf
 
-A Nextflow pipeline that takes paired-end whole-genome bisulfite sequencing (WGBS) reads and finds differentially methylated regions (DMRs) between conditions.
+![CI](https://github.com/munaberhe/wgbs-dmr-nf/actions/workflows/ci.yml/badge.svg)
 
-**Status: in progress.** The input checks, DMR calling, annotation scripts and unit tests are written. The Nextflow workflow that connects them is being built.
-
-## Planned workflow
+A Nextflow pipeline that takes paired-end whole-genome bisulfite sequencing (WGBS) reads and finds annotated differentially methylated regions (DMRs) between conditions.
 
 FastQC > Trim Galore > Bismark (align, deduplicate, extract) > DMRcaller > gene annotation > MultiQC
 
-## Try it
+## Quickstart
 
-Needs Python 3 only.
+Needs Linux, Nextflow and conda. The conda environment does not install on a Mac, so the full test runs on GitHub Actions.
 
 ```bash
 python3 bin/make_test_data.py
-python3 -m unittest discover tests
+nextflow run . -profile test,conda
+column -t results/annotated/VPA_alone.annotated.tsv
 ```
 
-The first command simulates 8 small samples with two known DMRs. The second runs 9 tests on the Python scripts.
+This simulates 8 samples with two known DMRs. The automated test checks that the pipeline finds them and nothing else:
 
-## Scripts
+| Region | Change | Contrasts |
+|---|---|---|
+| chrTest:20,001-23,000 | Lower in VPA | `VPA_alone`, `VPA_in_ASO` |
+| chrTest:40,001-42,000 | Lower in ASO | `ASO_alone`, `ASO_in_VPA` |
 
-| File | What it does |
+## Run your own data
+
+Start from `assets/samplesheet_example.csv` and `assets/contrasts.csv`. The genome must be an uncompressed FASTA with the same chromosome names as the GTF.
+
+```bash
+python3 bin/gtf_to_genes_bed.py --gtf genes.gtf.gz --output genes.bed
+nextflow run . -profile conda -resume \
+  --input samplesheet.csv --contrasts contrasts.csv \
+  --genome_fasta genome.fa --genes_bed genes.bed --outdir results
+```
+
+| Results folder | Contents |
 |---|---|
-| `bin/make_test_data.py` | Simulates reads with known methylation changes |
-| `bin/check_samplesheet.py` | Checks the sample sheet and contrasts for mistakes |
-| `bin/call_dmrs.R` | Calls DMRs for one contrast with DMRcaller |
-| `bin/annotate_dmrs.py` | Labels each DMR as promoter, gene body or intergenic |
-| `bin/gtf_to_genes_bed.py` | Converts a GTF file into a gene list |
+| `annotated/` | DMRs with gene and feature. Start here |
+| `dmrs/` | DMRs from DMRcaller |
+| `methylation/` | CpG reports and coverage |
+| `multiqc/` | Quality report for all samples |
 
 ## Design decisions
 
-- Inputs are checked first, so mistakes are caught before the slow alignment step.
-- The simulated data has a known answer, so the finished pipeline can be tested on its results.
+- Inputs are checked first, so mistakes are caught before alignment.
+- The test checks the result, not only that the run finished.
 - A positive difference means the target is more methylated than the reference.
 
 ## Limits
 
+- Tested on simulated data only, not yet on a real human dataset.
+- SLURM, AWS and container settings are included but untested.
 - Paired-end, directional libraries and CpG sites only.
 - Replicates are pooled for DMR calling, so p-values do not reflect variation between replicates.
-- Important regions should be confirmed with an independent method.
 
 ## Data
 
-This repository contains no sequencing data. All test data is simulated. The example sample names follow the four-condition design of my MSc thesis.
+All test data is simulated. Sample names follow the four-condition design of my MSc thesis.
 
 ## Author
 
