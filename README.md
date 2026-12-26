@@ -8,7 +8,7 @@ FastQC > Trim Galore > Bismark (align, deduplicate, extract) > DMRcaller > gene 
 
 ## Quickstart
 
-Needs Linux, Nextflow and conda. The conda environment does not install on a Mac, so the full test runs on GitHub Actions.
+The full pipeline needs Linux, Nextflow and conda, because some of the packages have no Mac version. It is tested on Linux with GitHub Actions on every push. The Python scripts and their tests also run on a Mac.
 
 ```bash
 python3 bin/make_test_data.py
